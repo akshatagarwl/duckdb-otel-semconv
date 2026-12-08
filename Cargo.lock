@@ -249,6 +249,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "otel-semconv"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -357,26 +365,27 @@ dependencies = [
 ]
 
 [[package]]
-name = "rusty_quack"
+name = "semconv"
 version = "0.1.0"
 dependencies = [
  "duckdb-neo",
- "rusty_quack_core",
+ "semconv_core",
 ]
 
 [[package]]
-name = "rusty_quack_core"
+name = "semconv_core"
 version = "0.1.0"
 dependencies = [
  "duckdb-neo",
+ "otel-semconv",
 ]
 
 [[package]]
-name = "rusty_quack_wasm"
+name = "semconv_wasm"
 version = "0.1.0"
 dependencies = [
  "duckdb-neo",
- "rusty_quack_core",
+ "semconv_core",
 ]
 
 [[package]]

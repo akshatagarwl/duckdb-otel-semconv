@@ -1,212 +1,112 @@
-# DuckDB Rust extension template
-This is an template for Rust based extensions based on the V2 C API of DuckDB. This repository will become a stable basis for pure-Rust DuckDB extensions that can be submitted to the Community extensions repository. 
+# semconv: OpenTelemetry semantic conventions in DuckDB
 
-It contains build pipelines for dynamic and wasm-based extensions. It is prefilled with example functions, so you can have an quick start with duckdb-neo!
+OpenTelemetry renames attributes and metrics between releases:
+`http.status_code` became `http.response.status_code`, and `http.method` became
+`http.request.method`. Producers move at different speeds, so one table of
+telemetry often holds both names, and a query that uses only one misses the rest.
 
-Features:
-- No DuckDB build required
-- No C++ or C code required
-- CI/CD chain preconfigured
-- (Coming soon) Works with community extensions
+Some renames are more than renames. `http.server.duration` is in milliseconds,
+while its successor `http.server.request.duration` is in seconds. `db.statement`
+could hold a raw query with its values, while its successor `db.query.text` is
+sanitized by default. Merging those silently gives wrong answers.
 
-## Cloning
+This extension gives DuckDB the conventions as data, and a safe way to read
+attributes across renames. It never rewrites your data.
 
-Clone the repo with submodules
-
-```shell
-git clone --recurse-submodules <repo>
+```sql
+INSTALL semconv FROM community;
+LOAD semconv;
 ```
 
-## Dependencies
-In principle, these extensions can be compiled with the Rust toolchain alone. However, this template relies on some additional
-tooling to make life a little easier and to be able to share CI/CD infrastructure with extension templates for other languages:
+## `otel_attr(attributes, key)`
 
-- Python3
-- Python3-venv
-- [Make](https://www.gnu.org/software/make)
-- Git
+The value of `key` in a JSON object, as text. When `key` is absent, it reads an
+older OpenTelemetry name for `key`, but only when that rename kept the type and
+has no caveat.
 
-Installing these dependencies will vary per platform:
-- For Linux, these come generally pre-installed or are available through the distro-specific package manager.
-- For MacOS, [homebrew](https://formulae.brew.sh/).
-- For Windows, [chocolatey](https://community.chocolatey.org/).
-
-## Project layout
-
-The Cargo workspace contains three crates:
-
-- `crates/core` (`rusty_quack_core`): the shared function implementations and registration.
-- `crates/native` (`rusty_quack`): a native `cdylib` with the DuckDB extension entrypoint.
-- `crates/wasm` (`rusty_quack_wasm`): a Wasm `staticlib` with the same entrypoint.
-
-Both entrypoint crates depend on `rusty_quack_core`. Each feature lives in its own module under `crates/core/src/`,
-and `crates/core/src/lib.rs` registers them; see [What the extension registers](#what-the-extension-registers).
-Dependency versions and release settings are shared in the root `Cargo.toml`.
-
-## Building
-After installing the dependencies, building is a two-step process. Firstly run:
-```shell
-make configure
+```sql
+SELECT otel_attr(span_attributes, 'http.response.status_code') AS status, count(*)
+FROM spans
+GROUP BY status;
 ```
-This will ensure a Python venv is set up with DuckDB and DuckDB's test runner installed. Additionally, depending on configuration,
-DuckDB will be used to determine the correct platform for which you are compiling.
 
-Then, to build the extension run:
-```shell
-make debug
+| Input | `otel_attr(…, 'http.response.status_code')` |
+|---|---|
+| `{"http.response.status_code": 200}` | `200` |
+| `{"http.status_code": 500}` | `500` |
+| `{"http.response.status_code": 200, "http.status_code": 500}` | `200` |
+| `{}` | `NULL` |
+
+`otel_attr('{"db.statement": "…"}', 'db.query.text')` is `NULL`: that rename
+has a caveat, so the old value is not presented as the new one. A key the
+conventions do not define is a plain lookup.
+
+## `otel_semconv()`
+
+One row per attribute and metric, from the official
+[registry](https://github.com/open-telemetry/semantic-conventions/tree/main/model)
+and every rename in the published
+[schema file](https://opentelemetry.io/docs/specs/otel/schemas/).
+
+| Column | Meaning |
+|---|---|
+| `kind` | `attribute` or `metric` |
+| `name` | Attribute key or metric name |
+| `type` | Attribute value type |
+| `unit` | Metric unit |
+| `instrument` | Metric instrument |
+| `stability` | `stable`, `development`, and so on |
+| `brief` | First line of the definition |
+| `deprecated` | Why it is deprecated, such as `renamed` |
+| `renamed_to` | Its current name, when renamed |
+| `caveat` | Why old and new values are not interchangeable, when they are not |
+| `semconv_version` | The semantic conventions release |
+
+```sql
+-- Which keys in my data are deprecated, and what replaces them?
+SELECT k AS key, s.renamed_to, s.caveat
+FROM (SELECT DISTINCT unnest(json_keys(span_attributes)) AS k FROM spans)
+JOIN otel_semconv() s ON s.kind = 'attribute' AND s.name = k
+WHERE s.deprecated IS NOT NULL;
 ```
-This delegates the build process to cargo, which will produce a shared library in `target/debug/<shared_lib_name>`. After this step,
-a script is run to transform the shared library into a loadable extension by appending a binary footer. The resulting extension is written
-to the `build/debug` directory.
 
-To create optimized release binaries, simply run `make release` instead.
+A caveat comes from the registry when a rename changes the type or unit, and
+from [`caveats.json`](crates/semconv/src/data/caveats.json) when the meaning
+changes in a way the registry does not record. A rename whose old definition the
+registry no longer has gets a caveat too, because it cannot be checked.
 
-### Running the extension
-To run the extension code, start `duckdb` with `-unsigned` flag. This will allow you to load the local extension file.
+This release bundles semantic conventions **1.45.0**: 1,026 attributes, 556
+metrics and 302 renames.
+
+## Use it without the extension
+
+The data and the SQL bodies of both macros live in the
+[`otel-semconv`](crates/semconv) crate, which has no DuckDB dependency. An
+application that links DuckDB itself can create the same macros:
+[sigiro](https://sigiro.com) does.
+
+## Updating the conventions
 
 ```sh
-duckdb -unsigned -cmd "LOAD '$PWD/build/debug/extension/rusty_quack/rusty_quack.duckdb_extension';"
+scripts/update-semconv.sh 1.46.0
 ```
 
-The extension must be loaded into the exact DuckDB version it was built for (`TARGET_DUCKDB_VERSION` in the Makefile).
+It reads the registry YAML and the schema file for that release and rewrites
+`crates/semconv/src/data/registry.json`. Needs `git`, `curl`, `jq` and `yq`.
 
-### WASM
+## Building
 
-To build for WASM targets, run `make wasm_eh`. This will create `./build/wasm_eh/release/rusty_quack.duckdb_extension.wasm`, that can then be used inside nodejs or an browser.
-
-### Running the extension (WASM)
-In this template there is an helper server that will locally host your extension. Just run
-```bash
-python3 scripts/host_wasm_target.py
-```
-Followed by opening https://shell.duckdb.org/?allowUnsignedExtensions=true, and loading the extension in:
-```bash
-INSTALL AND LOAD 'http://127.0.0.1:8000/rusty_quack.duckdb_extension.wasm';
-```
-
-### What the extension registers
-
-The template is a small tour of what a Rust extension can register through DuckDB's C API v2. Every function is
-documented, so `SELECT * FROM duckdb_functions() WHERE categories = ['rusty_quack']` lists them with descriptions and
-examples.
-
-| Module (`crates/core/src/`) | Feature of `duckdb-neo` | Try it |
-|---|---|---|
-| `scalar.rs` | scalar function with per-query init state | `SELECT rusty_echo('Jane')` |
-| `quack.rs` | table function with bind data, global and local state | `SELECT * FROM rusty_quack(['Jane', 'Doe'])` |
-| `aggregate.rs` | aggregate function: init, update, combine, finalize; order-independent | `SELECT rusty_longest(name) FROM t` |
-| `sequence.rs` | chunked table function with projection and filter pushdown, cardinality and progress | `SELECT i FROM rusty_sequence(10000) WHERE i < 10` |
-| `quack_type.rs` | custom type and a cast into it, with `CAST` and `TRY_CAST` semantics | `SELECT 3::QUACK, TRY_CAST(11 AS QUACK)` |
-| `copy.rs` | copy format for `COPY ... TO` and `COPY ... FROM`, picked from the file extension | `COPY t TO 'ducks.quackfile'` |
-| `replacement_scan.rs` | replacement scans: a quackfile path becomes a `read_quackfile` call, `quack` a subquery | `SELECT * FROM 'ducks.quackfile'`, `FROM quack` |
-| `options.rs` | custom setting with validation, read by `rusty_quack` at bind time | `SET quack_emojis = ['🦆', '🦀']` |
-| `macros.rs` | table macro | `SELECT * FROM glaze()` |
-| `pragma.rs` | query pragma with state kept across calls | `PRAGMA duck_count('🦆🦆')` |
-
-```sql
-SELECT rusty_echo('Jane');
-```
-
-```
-┌─────────────────────┐
-│ rusty_echo('Jane')  │
-│       varchar       │
-├─────────────────────┤
-│ 🐤 Jane 🦀 Jane     │
-└─────────────────────┘
-```
-
-```sql
-SELECT * FROM rusty_quack(['Jane', 'Doe', 'Loves', 'Ducks']);
-```
-
-```
-┌─────────┬─────────┬───────────────────────┬─────────────┐
-│  name   │  icon   │      concat_name      │ total_index │
-│ varchar │ varchar │        varchar        │   uint64    │
-├─────────┼─────────┼───────────────────────┼─────────────┤
-│ Ducks   │ 🐤      │ Ducks|                │           0 │
-│ Loves   │ 🦀      │ Ducks|Loves|          │           1 │
-│ Doe     │ 🐥      │ Ducks|Loves|Doe|      │           2 │
-│ Jane    │ 🐤      │ Ducks|Loves|Doe|Jane| │           3 │
-└─────────┴─────────┴───────────────────────┴─────────────┘
-```
-
-`EXPLAIN` shows the optimizer hooks at work. The scan lists only the projected columns, and there is
-no `Filter` node: `rusty_sequence` claimed `i < 5` in `pushdown_filter`, so DuckDB dropped its own copy
-and the function enforces the filter while scanning.
-
-```sql
-EXPLAIN SELECT i FROM rusty_sequence(10000) WHERE i < 5;
-```
-
-```
-╭─ Rusty Sequence ─────────╮
-│ Function: RUSTY_SEQUENCE │
-│ Projections: i           │
-│ ~10,000 rows             │
-╰──────────────────────────╯
-```
-
-The `~10,000 rows` is the cardinality that `bind` declared with `set_cardinality`; it is reported before
-any filter is pushed down and cannot be revised afterwards, so it stays at the full count even though the
-query returns 5 rows. A filter the function does not claim keeps its own node:
-
-```sql
-EXPLAIN SELECT i FROM rusty_sequence(10000) WHERE i > 9995;
-```
-
-```
-╭─ Filter ─────────────────╮
-│ Expression: i > 9995     │
-│ ~2,000 rows              │
-╰─────────────┬────────────╯
-╭─ Rusty Sequence ─────────╮
-│ Function: RUSTY_SEQUENCE │
-│ Projections: i           │
-│ ~10,000 rows             │
-╰──────────────────────────╯
-```
-
-## Testing
-This extension uses the DuckDB Python client for testing. This should be automatically installed in the `make configure` step.
-The tests themselves are written in the SQLLogicTest format, just like most of DuckDB's tests. A sample test can be found in
-`test/sql/<extension_name>.test`. To run the tests using the *debug* build:
-
-```shell
-make test_debug
-```
-
-or for the *release* build:
-```shell
-make test_release
-```
-
-### Version switching
-Testing with different DuckDB versions is really simple:
-
-First, run
-```
-make clean_all
-```
-to ensure the previous `make configure` step is deleted.
-
-Then, run
-```
-DUCKDB_TEST_VERSION=v1.3.2 make configure
-```
-to select a different duckdb version to test with
-
-Finally, build and test with
-```
+```sh
+git clone --recurse-submodules https://github.com/akshatagarwl/duckdb-semconv
+make configure
 make debug
-make test_debug
+make test
+duckdb -unsigned -cmd "LOAD 'build/debug/extension/semconv/semconv.duckdb_extension';"
 ```
 
-### Known issues
-This is a bit of a footgun, but the extensions produced by this template may (or may not) be broken on windows on python3.11
-with the following error on extension load:
-```shell
-IO Error: Extension '<name>.duckdb_extension' could not be loaded: The specified module could not be found
-```
-This was resolved by using python 3.12
+Built from DuckDB's [Rust extension template](https://github.com/duckdb/extension-template-rs)
+on the C API, for DuckDB v2.0.1.
+
+## License
+
+MIT

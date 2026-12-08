@@ -1,48 +1,68 @@
-//! `rusty_quack`: a tour of what a Rust extension can register through DuckDB's C API v2.
+//! `semconv`: the OpenTelemetry semantic conventions in DuckDB.
 //!
-//! Each module shows one feature of [`duckdb_neo`] and registers it on the
-//! [`Extension`] handed to the entrypoint:
-//!
-//! | Module | Feature | Try it |
+//! | Macro | Kind | Try it |
 //! |---|---|---|
-//! | [`scalar`] | scalar function with per-query init state | `SELECT rusty_echo('Jane')` |
-//! | [`quack`] | table function with bind data, global and local state | `FROM rusty_quack(['a', 'b'])` |
-//! | [`aggregate`] | aggregate function with a full state lifecycle | `SELECT rusty_longest(name) FROM t` |
-//! | [`sequence`] | chunked table function with projection and filter pushdown, cardinality and progress | `FROM rusty_sequence(10000) WHERE i < 10` |
-//! | [`quack_type`] | custom type and a cast into it | `SELECT 3::QUACK` |
-//! | [`options`] | custom setting with validation | `SET quack_emojis = ['🦆']` |
-//! | [`copy`] | copy format for `COPY ... TO` and `COPY ... FROM` | `COPY t TO 'ducks.quackfile'` |
-//! | [`replacement_scan`] | replacement scans to a table function and to a subquery | `FROM 'ducks.quackfile'`, `FROM quack` |
-//! | [`macros`] | table macro | `FROM glaze()` |
-//! | [`pragma`] | query pragma with state | `PRAGMA duck_count('🦆🦆')` |
+//! | `otel_semconv()` | table | `FROM otel_semconv() WHERE name = 'http.status_code'` |
+//! | `otel_attr(attributes, key)` | scalar | `SELECT otel_attr(span_attributes, 'http.response.status_code')` |
+//!
+//! Both are SQL macros built from [`otel_semconv::REGISTRY`], so they need no
+//! callbacks and run on DuckDB's own JSON functions.
 
-use duckdb_neo::{Result, extension::Extension};
+use duckdb_neo::{
+    Result,
+    extension::Extension,
+    macro_function::{MacroBody, MacroFunctionBuilder},
+    signature::{FunctionDocumentationBuilder, FunctionParameter, SignatureBuilder},
+    types::Any,
+};
+use otel_semconv::{ATTR_MACRO, ATTR_PARAMS, REGISTRY, TABLE_MACRO};
 
-pub mod aggregate;
-pub mod copy;
-pub mod macros;
-pub mod options;
-pub mod pragma;
-pub mod quack;
-pub mod quack_type;
-pub mod replacement_scan;
-pub mod scalar;
-pub mod sequence;
-
-/// The category every function of this extension is documented under in `duckdb_functions()`.
-pub const CATEGORY: &str = "rusty_quack";
+/// The category both macros are documented under in `duckdb_functions()`.
+pub const CATEGORY: &str = "semconv";
 
 /// Register everything the extension provides.
 pub fn register(extension: &Extension) -> Result<()> {
-    scalar::register(extension)?;
-    quack::register(extension)?;
-    aggregate::register(extension)?;
-    sequence::register(extension)?;
-    quack_type::register(extension)?;
-    options::register(extension)?;
-    copy::register(extension)?;
-    replacement_scan::register(extension)?;
-    macros::register(extension)?;
-    pragma::register(extension)?;
-    Ok(())
+    let registry = &*REGISTRY;
+    MacroFunctionBuilder::new(
+        TABLE_MACRO,
+        SignatureBuilder::new().documentation(
+            FunctionDocumentationBuilder::new()
+                .description(format!(
+                    "The OpenTelemetry semantic conventions {}: one row per attribute or metric, \
+                     with its type or unit, stability, deprecation, current name and, when a rename \
+                     is not a pure rename, a caveat.",
+                    registry.version
+                ))
+                .add_example(
+                    "Renames",
+                    "FROM otel_semconv() WHERE renamed_to IS NOT NULL",
+                )
+                .add_category(CATEGORY),
+        ),
+        MacroBody::Table(registry.table_macro_body()),
+    )
+    .register(extension)?;
+
+    let [attributes, key] = ATTR_PARAMS;
+    MacroFunctionBuilder::new(
+        ATTR_MACRO,
+        SignatureBuilder::new()
+            .param(FunctionParameter::new::<Any>(attributes))
+            .param(FunctionParameter::new::<Any>(key))
+            .documentation(
+                FunctionDocumentationBuilder::new()
+                    .description(
+                        "The value of an attribute in a JSON object, as text: under `key`, or else \
+                         under an older OpenTelemetry name for it whose rename kept the type and has \
+                         no caveat. Renames that change a unit or meaning are never merged.",
+                    )
+                    .add_example(
+                        "Old and new HTTP status",
+                        "SELECT otel_attr('{\"http.status_code\": 404}', 'http.response.status_code')",
+                    )
+                    .add_category(CATEGORY),
+            ),
+        MacroBody::Scalar(registry.attr_macro_body()),
+    )
+    .register(extension)
 }
