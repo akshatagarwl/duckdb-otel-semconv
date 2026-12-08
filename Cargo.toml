@@ -10,7 +10,7 @@ edition = "2024"
 [workspace.dependencies]
 duckdb-neo = { version = "=0.20001.0", features = ["build-extension"] }
 otel-semconv-registry = { path = "crates/registry" }
-otel_semconv_core = { path = "crates/core" }
+otel-semconv-core = { path = "crates/core" }
 
 [profile.release]
 lto = true

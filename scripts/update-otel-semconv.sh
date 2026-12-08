@@ -2,7 +2,7 @@
 # Regenerates crates/registry/src/data/registry.json from the OpenTelemetry semantic
 # conventions: attribute and metric definitions from the registry YAML, and the
 # full rename history from the published schema file, which also lists renames
-# the registry no longer carries. Usage: scripts/update-semconv.sh [version]
+# the registry no longer carries. Usage: scripts/update-otel-semconv.sh [version]
 set -euo pipefail
 version="${1:-$(curl -fsSL https://api.github.com/repos/open-telemetry/semantic-conventions/releases/latest | jq -r .tag_name)}"
 version="${version#v}"

@@ -1,5 +1,5 @@
 [package]
-name = "otel_semconv_core"
+name = "otel-semconv-core"
 version.workspace = true
 edition.workspace = true
 

@@ -249,6 +249,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "otel-semconv"
+version = "0.1.0"
+dependencies = [
+ "duckdb-neo",
+ "otel-semconv-core",
+]
+
+[[package]]
+name = "otel-semconv-core"
+version = "0.1.0"
+dependencies = [
+ "duckdb-neo",
+ "otel-semconv-registry",
+]
+
+[[package]]
 name = "otel-semconv-registry"
 version = "0.1.0"
 dependencies = [
@@ -257,27 +273,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "otel_semconv"
+name = "otel-semconv-wasm"
 version = "0.1.0"
 dependencies = [
  "duckdb-neo",
- "otel_semconv_core",
-]
-
-[[package]]
-name = "otel_semconv_core"
-version = "0.1.0"
-dependencies = [
- "duckdb-neo",
- "otel-semconv-registry",
-]
-
-[[package]]
-name = "otel_semconv_wasm"
-version = "0.1.0"
-dependencies = [
- "duckdb-neo",
- "otel_semconv_core",
+ "otel-semconv-core",
 ]
 
 [[package]]

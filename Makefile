@@ -21,9 +21,9 @@ include extension-ci-tools/makefiles/c_api_extensions/rust.Makefile
 # Build workspace libraries rather than the CI tools' Wasm example target.
 IS_EXAMPLE=
 ifneq ($(DUCKDB_WASM_PLATFORM),)
-	TARGET_INFO=--target $(TARGET) --package otel_semconv_wasm
+	TARGET_INFO=--target $(TARGET) --package otel-semconv-wasm
 else
-	TARGET_INFO+=--package otel_semconv
+	TARGET_INFO+=--package otel-semconv
 endif
 
 configure: venv platform extension_version

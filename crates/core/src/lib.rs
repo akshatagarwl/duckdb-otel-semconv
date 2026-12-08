@@ -3,7 +3,7 @@
 //! | Macro | Kind | Try it |
 //! |---|---|---|
 //! | `otel_semconv()` | table | `FROM otel_semconv() WHERE name = 'http.status_code'` |
-//! | `otel_attr(attributes, key)` | scalar | `SELECT otel_attr(span_attributes, 'http.response.status_code')` |
+//! | `otel_semconv_attr(attributes, key)` | scalar | `SELECT otel_semconv_attr(span_attributes, 'http.response.status_code')` |
 //!
 //! Both are SQL macros built from [`otel_semconv_registry::REGISTRY`], so they need no
 //! callbacks and run on DuckDB's own JSON functions.
@@ -58,7 +58,7 @@ pub fn register(extension: &Extension) -> Result<()> {
                     )
                     .add_example(
                         "Old and new HTTP status",
-                        "SELECT otel_attr('{\"http.status_code\": 404}', 'http.response.status_code')",
+                        "SELECT otel_semconv_attr('{\"http.status_code\": 404}', 'http.response.status_code')",
                     )
                     .add_category(CATEGORY),
             ),

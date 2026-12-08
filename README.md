@@ -18,26 +18,26 @@ INSTALL otel_semconv FROM community;
 LOAD otel_semconv;
 ```
 
-## `otel_attr(attributes, key)`
+## `otel_semconv_attr(attributes, key)`
 
 The value of `key` in a JSON object, as text. When `key` is absent, it reads an
 older OpenTelemetry name for `key`, but only when that rename kept the type and
 has no caveat.
 
 ```sql
-SELECT otel_attr(span_attributes, 'http.response.status_code') AS status, count(*)
+SELECT otel_semconv_attr(span_attributes, 'http.response.status_code') AS status, count(*)
 FROM spans
 GROUP BY status;
 ```
 
-| Input | `otel_attr(…, 'http.response.status_code')` |
+| Input | `otel_semconv_attr(…, 'http.response.status_code')` |
 |---|---|
 | `{"http.response.status_code": 200}` | `200` |
 | `{"http.status_code": 500}` | `500` |
 | `{"http.response.status_code": 200, "http.status_code": 500}` | `200` |
 | `{}` | `NULL` |
 
-`otel_attr('{"db.statement": "…"}', 'db.query.text')` is `NULL`: that rename
+`otel_semconv_attr('{"db.statement": "…"}', 'db.query.text')` is `NULL`: that rename
 has a caveat, so the old value is not presented as the new one. A key the
 conventions do not define is a plain lookup.
 
@@ -88,7 +88,7 @@ application that links DuckDB itself can create the same macros:
 ## Updating the conventions
 
 ```sh
-scripts/update-semconv.sh 1.46.0
+scripts/update-otel-semconv.sh 1.46.0
 ```
 
 It reads the registry YAML and the schema file for that release and rewrites
