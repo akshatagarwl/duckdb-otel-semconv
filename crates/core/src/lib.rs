@@ -1,11 +1,11 @@
-//! `semconv`: the OpenTelemetry semantic conventions in DuckDB.
+//! `otel_semconv`: the OpenTelemetry semantic conventions in DuckDB.
 //!
 //! | Macro | Kind | Try it |
 //! |---|---|---|
 //! | `otel_semconv()` | table | `FROM otel_semconv() WHERE name = 'http.status_code'` |
 //! | `otel_attr(attributes, key)` | scalar | `SELECT otel_attr(span_attributes, 'http.response.status_code')` |
 //!
-//! Both are SQL macros built from [`otel_semconv::REGISTRY`], so they need no
+//! Both are SQL macros built from [`otel_semconv_registry::REGISTRY`], so they need no
 //! callbacks and run on DuckDB's own JSON functions.
 
 use duckdb_neo::{
@@ -15,10 +15,10 @@ use duckdb_neo::{
     signature::{FunctionDocumentationBuilder, FunctionParameter, SignatureBuilder},
     types::Any,
 };
-use otel_semconv::{ATTR_MACRO, ATTR_PARAMS, REGISTRY, TABLE_MACRO};
+use otel_semconv_registry::{ATTR_MACRO, ATTR_PARAMS, REGISTRY, TABLE_MACRO};
 
 /// The category both macros are documented under in `duckdb_functions()`.
-pub const CATEGORY: &str = "semconv";
+pub const CATEGORY: &str = "otel_semconv";
 
 /// Register everything the extension provides.
 pub fn register(extension: &Extension) -> Result<()> {

@@ -1,12 +1,12 @@
 [package]
-name = "semconv_wasm"
+name = "otel_semconv_wasm"
 version.workspace = true
 edition.workspace = true
 
 [lib]
-name = "semconv"
+name = "otel_semconv"
 crate-type = ["staticlib"]
 
 [dependencies]
 duckdb-neo.workspace = true
-semconv_core.workspace = true
+otel_semconv_core.workspace = true

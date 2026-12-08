@@ -1,8 +1,8 @@
 [package]
-name = "otel-semconv"
+name = "otel-semconv-registry"
 description = "The OpenTelemetry semantic conventions as data, with the SQL for DuckDB's otel_attr and otel_semconv"
 license = "MIT"
-repository = "https://github.com/akshatagarwl/duckdb-semconv"
+repository = "https://github.com/akshatagarwl/duckdb-otel-semconv"
 version.workspace = true
 edition.workspace = true
 

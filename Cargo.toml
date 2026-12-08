@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/semconv", "crates/core", "crates/native", "crates/wasm"]
+members = ["crates/registry", "crates/core", "crates/native", "crates/wasm"]
 default-members = ["crates/native"]
 resolver = "3"
 
@@ -9,8 +9,8 @@ edition = "2024"
 
 [workspace.dependencies]
 duckdb-neo = { version = "=0.20001.0", features = ["build-extension"] }
-otel-semconv = { path = "crates/semconv" }
-semconv_core = { path = "crates/core" }
+otel-semconv-registry = { path = "crates/registry" }
+otel_semconv_core = { path = "crates/core" }
 
 [profile.release]
 lto = true

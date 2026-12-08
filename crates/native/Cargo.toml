@@ -1,5 +1,5 @@
 [package]
-name = "semconv"
+name = "otel_semconv"
 version.workspace = true
 edition.workspace = true
 
@@ -8,4 +8,4 @@ crate-type = ["cdylib"]
 
 [dependencies]
 duckdb-neo.workspace = true
-semconv_core.workspace = true
+otel_semconv_core.workspace = true

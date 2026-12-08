@@ -1,13 +1,13 @@
-# name: test/sql/semconv.test
+# name: test/sql/otel_semconv.test
 # description: otel_semconv() and otel_attr()
-# group: [semconv]
+# group: [otel_semconv]
 
 statement error
 SELECT otel_attr('{}', 'k');
 ----
 Catalog Error
 
-require semconv
+require otel_semconv
 
 require json
 

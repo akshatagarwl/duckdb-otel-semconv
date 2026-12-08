@@ -1,4 +1,4 @@
-# semconv: OpenTelemetry semantic conventions in DuckDB
+# otel_semconv: OpenTelemetry semantic conventions in DuckDB
 
 OpenTelemetry renames attributes and metrics between releases:
 `http.status_code` became `http.response.status_code`, and `http.method` became
@@ -14,8 +14,8 @@ This extension gives DuckDB the conventions as data, and a safe way to read
 attributes across renames. It never rewrites your data.
 
 ```sql
-INSTALL semconv FROM community;
-LOAD semconv;
+INSTALL otel_semconv FROM community;
+LOAD otel_semconv;
 ```
 
 ## `otel_attr(attributes, key)`
@@ -71,7 +71,7 @@ WHERE s.deprecated IS NOT NULL;
 ```
 
 A caveat comes from the registry when a rename changes the type or unit, and
-from [`caveats.json`](crates/semconv/src/data/caveats.json) when the meaning
+from [`caveats.json`](crates/registry/src/data/caveats.json) when the meaning
 changes in a way the registry does not record. A rename whose old definition the
 registry no longer has gets a caveat too, because it cannot be checked.
 
@@ -81,7 +81,7 @@ metrics and 302 renames.
 ## Use it without the extension
 
 The data and the SQL bodies of both macros live in the
-[`otel-semconv`](crates/semconv) crate, which has no DuckDB dependency. An
+[`otel-semconv-registry`](crates/registry) crate, which has no DuckDB dependency. An
 application that links DuckDB itself can create the same macros:
 [sigiro](https://sigiro.com) does.
 
@@ -92,16 +92,16 @@ scripts/update-semconv.sh 1.46.0
 ```
 
 It reads the registry YAML and the schema file for that release and rewrites
-`crates/semconv/src/data/registry.json`. Needs `git`, `curl`, `jq` and `yq`.
+`crates/registry/src/data/registry.json`. Needs `git`, `curl`, `jq` and `yq`.
 
 ## Building
 
 ```sh
-git clone --recurse-submodules https://github.com/akshatagarwl/duckdb-semconv
+git clone --recurse-submodules https://github.com/akshatagarwl/duckdb-otel-semconv
 make configure
 make debug
 make test
-duckdb -unsigned -cmd "LOAD 'build/debug/extension/semconv/semconv.duckdb_extension';"
+duckdb -unsigned -cmd "LOAD 'build/debug/extension/otel_semconv/otel_semconv.duckdb_extension';"
 ```
 
 Built from DuckDB's [Rust extension template](https://github.com/duckdb/extension-template-rs)

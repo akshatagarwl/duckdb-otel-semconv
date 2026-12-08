@@ -1,8 +1,8 @@
 [package]
-name = "semconv_core"
+name = "otel_semconv_core"
 version.workspace = true
 edition.workspace = true
 
 [dependencies]
 duckdb-neo.workspace = true
-otel-semconv.workspace = true
+otel-semconv-registry.workspace = true
