@@ -75,7 +75,7 @@ from [`caveats.json`](crates/registry/src/data/caveats.json) when the meaning
 changes in a way the registry does not record. A rename whose old definition the
 registry no longer has gets a caveat too, because it cannot be checked.
 
-This release bundles semantic conventions **1.45.0**: 1,026 attributes, 556
+This release bundles semantic conventions **1.45.0**: 1,059 attributes, 594
 metrics and 302 renames.
 
 ## Use it without the extension

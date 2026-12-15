@@ -21,20 +21,29 @@ find "$work/repo/model" -name '*.yaml' -print0 | sort -z |
   xargs -0 -n1 yq -o=json -I0 . > "$work/model.json"
 yq -o=json -I0 . "$work/schema.yaml" > "$work/schema.json"
 
+# Files in the older format nest attributes and metrics in `groups` and name
+# them `id` and `metric_name`; files in the `definition/2` format have
+# top-level `attributes` (`key`) and `metrics` (`name`). The registry mixes both.
 # An enum's type is the type of its member values. `deprecated` is an object
 # (`reason`, `renamed_to`) or, in older entries, a string.
-jq -s '[.[] | .groups[]? | select(.attributes) | .attributes[] | select(.id) | {
-    name: .id,
+jq -s '
+  def deprecation: {
+    renamed_to: (.deprecated | if type == "object" then .renamed_to else null end),
+    deprecated: (.deprecated | if type == "object" then .reason elif . then "uncategorized" else null end)};
+  def attribute($name): {
+    name: $name,
     type: (if (.type | type) == "string" then .type
            else (.type.members[0].value | if type == "number" then "int" else "string" end) end),
-    stability, brief,
-    renamed_to: (.deprecated | if type == "object" then .renamed_to else null end),
-    deprecated: (.deprecated | if type == "object" then .reason elif . then "uncategorized" else null end)}]' \
+    stability, brief} + deprecation;
+  [.[] | (.groups[]? | select(.attributes) | .attributes[] | select(.id) | attribute(.id)),
+         (.attributes[]? | select(.key) | attribute(.key))]' \
   "$work/model.json" > "$work/attributes.json"
-jq -s '[.[] | .groups[]? | select(.type == "metric") | {
-    name: .metric_name, instrument, unit, stability, brief,
+jq -s '
+  def metric($name): {name: $name, instrument, unit, stability, brief,
     renamed_to: (.deprecated | if type == "object" then .renamed_to else null end),
-    deprecated: (.deprecated | if type == "object" then .reason elif . then "uncategorized" else null end)}]' \
+    deprecated: (.deprecated | if type == "object" then .reason elif . then "uncategorized" else null end)};
+  [.[] | (.groups[]? | select(.type == "metric") | metric(.metric_name)),
+         (.metrics[]? | select(.name) | metric(.name))]' \
   "$work/model.json" > "$work/metrics.json"
 jq '[.versions[] | .. | objects | .rename_attributes?.attribute_map // empty | to_entries[]]' \
   "$work/schema.json" > "$work/attribute_renames.json"
