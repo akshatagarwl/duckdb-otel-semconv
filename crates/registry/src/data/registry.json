@@ -1044,6 +1044,62 @@
       "kind": "attribute"
     },
     {
+      "name": "client.address",
+      "type": "string",
+      "stability": "stable",
+      "brief": "Client address - domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.as.number",
+      "type": "int",
+      "stability": "development",
+      "brief": "The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the client IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.as.organization",
+      "type": "string",
+      "stability": "development",
+      "brief": "The name of the organization associated with the autonomous system of the client IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.mac.address",
+      "type": "string",
+      "stability": "development",
+      "brief": "Client Media Access Control (MAC) address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.port",
+      "type": "int",
+      "stability": "stable",
+      "brief": "Client port number.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.prefix",
+      "type": "string",
+      "stability": "development",
+      "brief": "The IP prefix associated with the client IP address, in CIDR notation.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.service.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "Logical name of the service acting as the client in a connection-based network interaction.",
+      "kind": "attribute"
+    },
+    {
+      "name": "client.service.namespace",
+      "type": "string",
+      "stability": "development",
+      "brief": "Logical namespace of the service acting as the client in a connection-based network interaction.",
+      "kind": "attribute"
+    },
+    {
       "name": "cloud.account.id",
       "type": "string",
       "stability": "development",
@@ -1888,6 +1944,48 @@
       "type": "string",
       "stability": "development",
       "brief": "The status of the deployment.",
+      "kind": "attribute"
+    },
+    {
+      "name": "destination.address",
+      "type": "string",
+      "stability": "development",
+      "brief": "Destination address as observed at the point of instrumentation - typically an IP address, or a UNIX domain socket name; a domain name only when the receiver was addressed by name (for example a peer-",
+      "kind": "attribute"
+    },
+    {
+      "name": "destination.as.number",
+      "type": "int",
+      "stability": "development",
+      "brief": "The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the destination IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "destination.as.organization",
+      "type": "string",
+      "stability": "development",
+      "brief": "The name of the organization associated with the autonomous system of the destination IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "destination.mac.address",
+      "type": "string",
+      "stability": "development",
+      "brief": "Destination Media Access Control (MAC) address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "destination.port",
+      "type": "int",
+      "stability": "development",
+      "brief": "Destination port number",
+      "kind": "attribute"
+    },
+    {
+      "name": "destination.prefix",
+      "type": "string",
+      "stability": "development",
+      "brief": "The IP prefix associated with the destination IP address, in CIDR notation.",
       "kind": "attribute"
     },
     {
@@ -5748,6 +5846,14 @@
       "kind": "attribute"
     },
     {
+      "name": "opentracing.ref_type",
+      "type": "string",
+      "stability": "development",
+      "brief": "Parent-child Reference type",
+      "deprecated": "obsoleted",
+      "kind": "attribute"
+    },
+    {
       "name": "oracle.db.domain",
       "type": "string",
       "stability": "release_candidate",
@@ -6640,6 +6746,62 @@
       "kind": "attribute"
     },
     {
+      "name": "server.address",
+      "type": "string",
+      "stability": "stable",
+      "brief": "Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.as.number",
+      "type": "int",
+      "stability": "development",
+      "brief": "The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the server IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.as.organization",
+      "type": "string",
+      "stability": "development",
+      "brief": "The name of the organization associated with the autonomous system of the server IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.mac.address",
+      "type": "string",
+      "stability": "development",
+      "brief": "Server Media Access Control (MAC) address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.port",
+      "type": "int",
+      "stability": "stable",
+      "brief": "Server port number.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.prefix",
+      "type": "string",
+      "stability": "development",
+      "brief": "The IP prefix associated with the server IP address, in CIDR notation.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.service.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "Logical name of the service acting as the server in a connection-based network interaction.",
+      "kind": "attribute"
+    },
+    {
+      "name": "server.service.namespace",
+      "type": "string",
+      "stability": "development",
+      "brief": "Logical namespace of the service acting as the server in a connection-based network interaction.",
+      "kind": "attribute"
+    },
+    {
       "name": "service.criticality",
       "type": "string",
       "stability": "alpha",
@@ -6705,6 +6867,20 @@
       "kind": "attribute"
     },
     {
+      "name": "session.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "A unique ID to identify a session.",
+      "kind": "attribute"
+    },
+    {
+      "name": "session.previous_id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The previous `session.id` for this user, when known.",
+      "kind": "attribute"
+    },
+    {
       "name": "signalr.connection.status",
       "type": "string",
       "stability": "stable",
@@ -6716,6 +6892,48 @@
       "type": "string",
       "stability": "stable",
       "brief": "[SignalR transport type](https://github.com/dotnet/aspnetcore/blob/main/src/SignalR/docs/specs/TransportProtocols.md)",
+      "kind": "attribute"
+    },
+    {
+      "name": "source.address",
+      "type": "string",
+      "stability": "development",
+      "brief": "Source address as observed at the point of instrumentation - typically an IP address, or a UNIX domain socket name; a domain name only when the sender was addressed by name (for example a peer-to-peer",
+      "kind": "attribute"
+    },
+    {
+      "name": "source.as.number",
+      "type": "int",
+      "stability": "development",
+      "brief": "The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the source IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "source.as.organization",
+      "type": "string",
+      "stability": "development",
+      "brief": "The name of the organization associated with the autonomous system of the source IP address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "source.mac.address",
+      "type": "string",
+      "stability": "development",
+      "brief": "Source Media Access Control (MAC) address.",
+      "kind": "attribute"
+    },
+    {
+      "name": "source.port",
+      "type": "int",
+      "stability": "development",
+      "brief": "Source port number",
+      "kind": "attribute"
+    },
+    {
+      "name": "source.prefix",
+      "type": "string",
+      "stability": "development",
+      "brief": "The IP prefix associated with the source IP address, in CIDR notation.",
       "kind": "attribute"
     },
     {
@@ -6964,6 +7182,20 @@
       "renamed_to": "jvm.thread.daemon",
       "deprecated": "renamed",
       "brief": ""
+    },
+    {
+      "name": "thread.id",
+      "type": "int",
+      "stability": "development",
+      "brief": "Current \"managed\" thread ID (as opposed to OS thread ID).",
+      "kind": "attribute"
+    },
+    {
+      "name": "thread.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "Current thread name.",
+      "kind": "attribute"
     },
     {
       "name": "tls.cipher",
@@ -8728,6 +8960,126 @@
       "brief": ""
     },
     {
+      "name": "hw.battery.charge",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Remaining fraction of battery charge.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.battery.charge.limit",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Lower limit of battery charge fraction to ensure proper operation.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.battery.time_left",
+      "instrument": "gauge",
+      "unit": "s",
+      "stability": "development",
+      "brief": "Time left before battery is completely charged or discharged.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.cpu.speed",
+      "instrument": "gauge",
+      "unit": "Hz",
+      "stability": "development",
+      "brief": "CPU current frequency.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.cpu.speed.limit",
+      "instrument": "gauge",
+      "unit": "Hz",
+      "stability": "development",
+      "brief": "CPU maximum frequency.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.energy",
+      "instrument": "counter",
+      "unit": "J",
+      "stability": "development",
+      "brief": "Energy consumed by the component.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.errors",
+      "instrument": "counter",
+      "unit": "{error}",
+      "stability": "development",
+      "brief": "Number of errors encountered by the component.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.fan.speed",
+      "instrument": "gauge",
+      "unit": "rpm",
+      "stability": "development",
+      "brief": "Fan speed in revolutions per minute.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.fan.speed.limit",
+      "instrument": "gauge",
+      "unit": "rpm",
+      "stability": "development",
+      "brief": "Speed limit in rpm.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.fan.speed_ratio",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Fan speed expressed as a fraction of its maximum speed.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.gpu.io",
+      "instrument": "counter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Received and transmitted bytes by the GPU.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.gpu.memory.limit",
+      "instrument": "updowncounter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Size of the GPU memory.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.gpu.memory.usage",
+      "instrument": "updowncounter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "GPU memory used.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.gpu.memory.utilization",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Fraction of GPU memory used.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.gpu.utilization",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Fraction of time spent in a specific task.",
+      "kind": "metric"
+    },
+    {
       "name": "hw.host.ambient_temperature",
       "instrument": "gauge",
       "unit": "Cel",
@@ -8757,6 +9109,190 @@
       "unit": "W",
       "stability": "development",
       "brief": "Instantaneous power consumed by the entire physical host in Watts (`hw.host.energy` is preferred).",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.logical_disk.limit",
+      "instrument": "updowncounter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Size of the logical disk.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.logical_disk.usage",
+      "instrument": "updowncounter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Logical disk space usage.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.logical_disk.utilization",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Logical disk space utilization as a fraction.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.memory.size",
+      "instrument": "updowncounter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Size of the memory module.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.network.bandwidth.limit",
+      "instrument": "updowncounter",
+      "unit": "By/s",
+      "stability": "development",
+      "brief": "Link speed.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.network.bandwidth.utilization",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Utilization of the network bandwidth as a fraction.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.network.io",
+      "instrument": "counter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Received and transmitted network traffic in bytes.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.network.packets",
+      "instrument": "counter",
+      "unit": "{packet}",
+      "stability": "development",
+      "brief": "Received and transmitted network traffic in packets (or frames).",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.network.up",
+      "instrument": "updowncounter",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Link status: `1` (up) or `0` (down).",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.physical_disk.endurance_utilization",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Endurance remaining for this SSD disk.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.physical_disk.size",
+      "instrument": "updowncounter",
+      "unit": "By",
+      "stability": "development",
+      "brief": "Size of the disk.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.physical_disk.smart",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Value of the corresponding [S.M.A.R.T.](https://wikipedia.org/wiki/S.M.A.R.T.) (Self-Monitoring, Analysis, and Reporting Technology) attribute.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.power",
+      "instrument": "gauge",
+      "unit": "W",
+      "stability": "development",
+      "brief": "Instantaneous power consumed by the component.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.power_supply.limit",
+      "instrument": "updowncounter",
+      "unit": "W",
+      "stability": "development",
+      "brief": "Maximum power output of the power supply.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.power_supply.usage",
+      "instrument": "updowncounter",
+      "unit": "W",
+      "stability": "development",
+      "brief": "Current power output of the power supply.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.power_supply.utilization",
+      "instrument": "gauge",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Utilization of the power supply as a fraction of its maximum output.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.status",
+      "instrument": "updowncounter",
+      "unit": "1",
+      "stability": "development",
+      "brief": "Operational status: `1` (true) or `0` (false) for each of the possible states.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.tape_drive.operations",
+      "instrument": "counter",
+      "unit": "{operation}",
+      "stability": "development",
+      "brief": "Operations performed by the tape drive.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.temperature",
+      "instrument": "gauge",
+      "unit": "Cel",
+      "stability": "development",
+      "brief": "Temperature in degrees Celsius.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.temperature.limit",
+      "instrument": "gauge",
+      "unit": "Cel",
+      "stability": "development",
+      "brief": "Temperature limit in degrees Celsius.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.voltage",
+      "instrument": "gauge",
+      "unit": "V",
+      "stability": "development",
+      "brief": "Voltage measured by the sensor.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.voltage.limit",
+      "instrument": "gauge",
+      "unit": "V",
+      "stability": "development",
+      "brief": "Voltage limit in Volts.",
+      "kind": "metric"
+    },
+    {
+      "name": "hw.voltage.nominal",
+      "instrument": "gauge",
+      "unit": "V",
+      "stability": "development",
+      "brief": "Nominal (expected) voltage.",
       "kind": "metric"
     },
     {
