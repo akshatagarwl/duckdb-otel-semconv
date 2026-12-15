@@ -35,6 +35,13 @@ SELECT type, stability FROM otel_semconv() WHERE kind = 'attribute' AND name = '
 ----
 int	stable
 
+# GenAI keys come from the GenAI registry, not the core registry's deprecated copies.
+query TTT
+SELECT name, deprecated, semconv_version FROM otel_semconv() WHERE kind = 'attribute' AND name IN ('gen_ai.tool.name', 'gen_ai.skill.name') ORDER BY name;
+----
+gen_ai.skill.name	NULL	genai-0.1.0
+gen_ai.tool.name	NULL	genai-0.1.0
+
 # One row per (kind, name).
 query I
 SELECT count(*) - count(DISTINCT (kind, name)) FROM otel_semconv();

@@ -48,6 +48,13 @@ One row per attribute and metric, from the official
 and every rename in the published
 [schema file](https://opentelemetry.io/docs/specs/otel/schemas/).
 
+The GenAI conventions (`gen_ai.*`, `mcp.*`, `a2a.*`, `openai.*`,
+`aws.bedrock.*`) moved to their own
+[registry](https://github.com/open-telemetry/semantic-conventions-genai), and
+the core registry keeps only deprecated copies of them. Their definitions come
+from the GenAI registry instead, so `gen_ai.tool.name` is current and newer
+keys such as `gen_ai.skill.name` are known.
+
 | Column | Meaning |
 |---|---|
 | `kind` | `attribute` or `metric` |
@@ -60,7 +67,7 @@ and every rename in the published
 | `deprecated` | Why it is deprecated, such as `renamed` |
 | `renamed_to` | Its current name, when renamed |
 | `caveat` | Why old and new values are not interchangeable, when they are not |
-| `semconv_version` | The semantic conventions release |
+| `semconv_version` | The release that defines it: `1.45.0`, or `genai-0.1.0` for the GenAI conventions |
 
 ```sql
 -- Which keys in my data are deprecated, and what replaces them?
@@ -75,8 +82,9 @@ from [`caveats.json`](crates/registry/src/data/caveats.json) when the meaning
 changes in a way the registry does not record. A rename whose old definition the
 registry no longer has gets a caveat too, because it cannot be checked.
 
-This release bundles semantic conventions **1.45.0**: 1,059 attributes, 594
-metrics and 302 renames.
+This release bundles semantic conventions **1.45.0** and GenAI conventions
+**0.1.0**: 1,104 attributes, 612 metrics and 302 renames. 128 of the
+definitions come from the GenAI registry.
 
 ## Use it without the extension
 
@@ -88,10 +96,12 @@ application that links DuckDB itself can create the same macros:
 ## Updating the conventions
 
 ```sh
-scripts/update-otel-semconv.sh 1.46.0
+scripts/update-otel-semconv.sh 1.46.0 0.2.0   # core release, GenAI release
 ```
 
-It reads the registry YAML and the schema file for that release and rewrites
+Both default to the latest release. Pick a GenAI release built on the same core
+release (its `model/manifest.yaml` names it). The script reads both registries'
+YAML and the core schema file and rewrites
 `crates/registry/src/data/registry.json`. Needs `git`, `curl`, `jq` and `yq`.
 
 ## Building

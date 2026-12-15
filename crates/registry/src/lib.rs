@@ -60,6 +60,8 @@ struct RawEntry {
     brief: Option<String>,
     renamed_to: Option<String>,
     deprecated: Option<String>,
+    /// The release that defines it, when not the core release.
+    version: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -89,10 +91,14 @@ pub struct Entry {
     /// Its current name, when it was renamed.
     pub renamed_to: Option<String>,
     pub caveat: Option<String>,
+    /// The release that defines it, such as `genai-0.1.0` for the GenAI
+    /// conventions; `None` for the core release in [`Registry::version`].
+    pub semconv_version: Option<String>,
 }
 
-/// The conventions of one release.
+/// The conventions of one core release, with the GenAI conventions built on it.
 pub struct Registry {
+    /// The core semantic conventions release.
     pub version: String,
     pub entries: Vec<Entry>,
 }
@@ -160,6 +166,7 @@ impl Registry {
                 brief: e.brief.clone().filter(|b| !b.is_empty()),
                 deprecated: e.deprecated.clone(),
                 renamed_to: e.renamed_to.clone(),
+                semconv_version: e.version.clone(),
             })
             .collect();
         Ok(Self {
@@ -229,7 +236,7 @@ impl Registry {
                     opt(&e.deprecated),
                     opt(&e.renamed_to),
                     opt(&e.caveat),
-                    sql_string(&self.version),
+                    sql_string(e.semconv_version.as_deref().unwrap_or(&self.version)),
                 )
             })
             .collect();
@@ -273,6 +280,27 @@ mod tests {
 
         let duration = r.find("metric", "http.server.duration").unwrap();
         assert!(duration.caveat.as_deref().unwrap().contains("milliseconds"));
+    }
+
+    #[test]
+    fn genai_conventions_replace_the_core_copies() {
+        let r = &*REGISTRY;
+        // The core registry keeps gen_ai.* only as deprecated copies.
+        let tool = r.find("attribute", "gen_ai.tool.name").unwrap();
+        assert_eq!(tool.deprecated, None);
+        assert_eq!(tool.semconv_version.as_deref(), Some("genai-0.1.0"));
+        let skill = r.find("attribute", "gen_ai.skill.resource.name").unwrap();
+        assert_eq!(skill.value_type.as_deref(), Some("string"));
+        assert!(
+            r.find("metric", "gen_ai.client.operation.duration")
+                .is_some()
+        );
+        // Renames from the core schema still apply.
+        let system = r.find("attribute", "gen_ai.system").unwrap();
+        assert_eq!(system.renamed_to.as_deref(), Some("gen_ai.provider.name"));
+        let status = r.find("attribute", "http.response.status_code").unwrap();
+        assert_eq!(status.semconv_version, None);
+        assert!(r.table_macro_body().contains("'genai-0.1.0'"));
     }
 
     #[test]

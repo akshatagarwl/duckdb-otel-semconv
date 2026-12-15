@@ -2,6 +2,62 @@
   "version": "1.45.0",
   "entries": [
     {
+      "name": "a2a.message.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique identifier of the A2A message.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "a2a.message.reference_task_ids",
+      "type": "string[]",
+      "stability": "development",
+      "brief": "Task IDs referenced by the A2A request message.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "a2a.method.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "The name of the A2A request method.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "a2a.protocol.version",
+      "type": "string",
+      "stability": "development",
+      "brief": "The version of the A2A protocol used.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "a2a.task.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique identifier of an A2A task.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "a2a.task.state",
+      "type": "string",
+      "stability": "development",
+      "brief": "The state of an A2A task.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "a2a.tenant",
+      "type": "string",
+      "stability": "development",
+      "brief": "The opaque routing identifier of the target [A2A tenant](https://github.com/a2aproject/A2A/blob/main/docs/topics/multi-tenancy.md).",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
       "name": "action",
       "kind": "attribute",
       "renamed_to": "jvm.gc.action",
@@ -330,14 +386,16 @@
       "type": "string",
       "stability": "development",
       "brief": "The unique identifier of the AWS Bedrock Guardrail. A [guardrail](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) helps safeguard and prevent unwanted behavior from model respons",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "aws.bedrock.knowledge_base.id",
       "type": "string",
       "stability": "development",
       "brief": "The unique identifier of the AWS Bedrock Knowledge base. A [knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) is a bank of information that can be queried by mo",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "aws.dynamodb.attribute_definitions",
@@ -2761,32 +2819,32 @@
       "type": "string",
       "stability": "development",
       "brief": "Free-form description of the GenAI agent provided by the application.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.agent.id",
       "type": "string",
       "stability": "development",
-      "brief": "The unique identifier of the GenAI agent.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "The unique and stable identifier of the GenAI hosted agent resource.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.agent.name",
       "type": "string",
       "stability": "development",
-      "brief": "Human-readable name of the GenAI agent provided by the application.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "Human-readable name of the GenAI agent or workflow provided by the application.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.agent.version",
       "type": "string",
       "stability": "development",
       "brief": "The version of the GenAI agent.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.completion",
@@ -2797,68 +2855,148 @@
       "kind": "attribute"
     },
     {
+      "name": "gen_ai.conversation.compacted",
+      "type": "boolean",
+      "stability": "development",
+      "brief": "Indicates whether the effective conversation context used for this operation is a compacted view of a prior conversation.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
       "name": "gen_ai.conversation.id",
       "type": "string",
       "stability": "development",
       "brief": "The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.data_source.id",
       "type": "string",
       "stability": "development",
       "brief": "The data source identifier.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.embeddings.dimension.count",
       "type": "int",
       "stability": "development",
       "brief": "The number of dimensions the resulting output embeddings should have.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.evaluation.explanation",
       "type": "string",
       "stability": "development",
       "brief": "A free-form explanation for the assigned score provided by the evaluator.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.evaluation.name",
       "type": "string",
       "stability": "development",
       "brief": "The name of the evaluation metric used for the GenAI response.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.evaluation.score.label",
       "type": "string",
       "stability": "development",
       "brief": "Human readable label for evaluation.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.evaluation.score.value",
       "type": "double",
       "stability": "development",
       "brief": "The evaluation score returned by the evaluator.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.input.messages",
       "type": "any",
       "stability": "development",
       "brief": "The chat history provided to the model as an input.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.input.messages_ref",
+      "type": "string",
+      "stability": "development",
+      "brief": "An absolute URI identifying the input messages in external storage.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.main_agent.description",
+      "type": "string",
+      "stability": "development",
+      "brief": "The free-form description of the top-level Generative AI agent in the process.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.main_agent.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique and stable identifier of the top-level Generative AI agent in the process",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.main_agent.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "The human-readable name of the top-level Generative AI agent in the process.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.memory.query.text",
+      "type": "string",
+      "stability": "development",
+      "brief": "The search query used to retrieve memories.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.memory.record.count",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of memory records relevant to the operation.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.memory.record.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique identifier of the memory record.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.memory.records",
+      "type": "any",
+      "stability": "development",
+      "brief": "The memory records stored or retrieved in a memory operation.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.memory.store.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique identifier of the memory store.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.openai.request.response_format",
@@ -2909,24 +3047,32 @@
       "type": "string",
       "stability": "development",
       "brief": "The name of the operation being performed.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.output.messages",
       "type": "any",
       "stability": "development",
       "brief": "Messages returned by the model where each message represents a specific model response (choice, candidate).",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.output.messages_ref",
+      "type": "string",
+      "stability": "development",
+      "brief": "An absolute URI identifying the output messages in external storage.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.output.type",
       "type": "string",
       "stability": "development",
       "brief": "Represents the content type requested by the client.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.prompt",
@@ -2941,160 +3087,256 @@
       "type": "string",
       "stability": "development",
       "brief": "The name of the prompt that uniquely identifies it.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.prompt.variables",
+      "type": "any",
+      "stability": "development",
+      "brief": "Variables passed to the prompt template.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.prompt.version",
+      "type": "string",
+      "stability": "development",
+      "brief": "The version of the prompt template used.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.provider.name",
       "type": "string",
       "stability": "development",
       "brief": "The Generative AI provider as identified by the client or server instrumentation.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.realtime_session.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique identifier for a realtime, bidirectional streaming session.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.choice.count",
       "type": "int",
       "stability": "development",
       "brief": "The target number of candidate completions to return.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.encoding_formats",
       "type": "string[]",
       "stability": "development",
       "brief": "The encoding formats requested in an embeddings operation, if specified.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.frequency_penalty",
       "type": "double",
       "stability": "development",
       "brief": "The frequency penalty setting for the GenAI request.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.max_tokens",
       "type": "int",
       "stability": "development",
       "brief": "The maximum number of tokens the model generates for a request.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.model",
       "type": "string",
       "stability": "development",
       "brief": "The name of the GenAI model a request is being made to.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.presence_penalty",
       "type": "double",
       "stability": "development",
       "brief": "The presence penalty setting for the GenAI request.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.request.previous_response.id",
+      "type": "string",
+      "stability": "development",
+      "brief": "The unique identifier of a previous response or interaction used to provide context for the current operation.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.request.reasoning.level",
+      "type": "string",
+      "stability": "development",
+      "brief": "The reasoning or thinking effort level requested for a GenAI model.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.seed",
       "type": "int",
       "stability": "development",
       "brief": "Requests with same seed value more likely to return same result.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.stop_sequences",
       "type": "string[]",
       "stability": "development",
       "brief": "List of sequences that the model will use to stop generating further tokens.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.stream",
       "type": "boolean",
       "stability": "development",
       "brief": "Indicates whether the GenAI request was made in streaming mode.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.request.stream_cursor",
+      "type": "string",
+      "stability": "development",
+      "brief": "The cursor identifying the last streamed event already received, used to resume a streamed response from that position.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.temperature",
       "type": "double",
       "stability": "development",
       "brief": "The temperature setting for the GenAI request.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.top_k",
-      "type": "double",
+      "type": "int",
       "stability": "development",
-      "brief": "The top_k sampling setting for the GenAI request.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "The top-K sampling setting for the GenAI request: restricts token generation at each step to the K most likely next tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.request.top_p",
       "type": "double",
       "stability": "development",
       "brief": "The top_p sampling setting for the GenAI request.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.response.finish_reasons",
       "type": "string[]",
       "stability": "development",
       "brief": "Array of reasons the model stopped generating tokens, corresponding to each generation received.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.response.id",
       "type": "string",
       "stability": "development",
       "brief": "The unique identifier for the completion.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.response.model",
       "type": "string",
       "stability": "development",
       "brief": "The name of the model that generated the response.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.response.status",
+      "type": "string",
+      "stability": "development",
+      "brief": "The lifecycle status of a generated response, as reported by the provider when the response is fetched or polled.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.response.time_to_first_chunk",
       "type": "double",
       "stability": "development",
-      "brief": "Time to first chunk in a streaming response, measured from request issuance, in seconds. The value is measured from when the client issues the generation request to when the first chunk is received in",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "Time from the start of a logical inference operation to the first chunk in its streaming response, in seconds.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.retrieval.documents",
       "type": "any",
       "stability": "development",
       "brief": "The documents retrieved.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.retrieval.query.text",
       "type": "string",
       "stability": "development",
       "brief": "The query text used for retrieval.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.retrieval.top_k",
+      "type": "int",
+      "stability": "development",
+      "brief": "The maximum number of documents the retriever was asked to return for the query (also known as `k`, `limit`, or `max_num_results`).",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.skill.description",
+      "type": "string",
+      "stability": "development",
+      "brief": "The [description of the Agent Skill](https://agentskills.io/specification#skill-md-format).",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.skill.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "The name of the [Agent Skill](https://agentskills.io/specification#skill-md-format).",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.skill.resource.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "The skill-relative name of the resource (script, reference, or asset) being accessed or executed.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.skill.source.uri",
+      "type": "string",
+      "stability": "development",
+      "brief": "The source URI for loading the skill.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.system",
@@ -3110,8 +3352,24 @@
       "type": "any",
       "stability": "development",
       "brief": "The system message or instructions provided to the GenAI model separately from the chat history.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.system_instructions_ref",
+      "type": "string",
+      "stability": "development",
+      "brief": "An absolute URI identifying the system instructions in external storage.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.token.modality",
+      "type": "string",
+      "stability": "development",
+      "brief": "The modality of the tokens being counted.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.token.type",
@@ -3126,56 +3384,104 @@
       "type": "any",
       "stability": "development",
       "brief": "Parameters passed to the tool call.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.tool.call.id",
       "type": "string",
       "stability": "development",
-      "brief": "The tool call identifier.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "The tool call identifier supplied by the model or provider.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.tool.call.result",
       "type": "any",
       "stability": "development",
       "brief": "The result returned by the tool call (if any and if execution was successful).",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.tool.definitions",
       "type": "any",
       "stability": "development",
       "brief": "The list of tool definitions available to the GenAI agent or model.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.tool.definitions_ref",
+      "type": "string",
+      "stability": "development",
+      "brief": "An absolute URI identifying the tool definitions in external storage.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.tool.description",
       "type": "string",
       "stability": "development",
       "brief": "The tool description.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.tool.name",
       "type": "string",
       "stability": "development",
       "brief": "Name of the tool utilized by the agent.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.tool.type",
       "type": "string",
       "stability": "development",
       "brief": "Type of the tool utilized by the agent",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.transfer.mode",
+      "type": "string",
+      "stability": "development",
+      "brief": "Describes how control passes to the transfer target.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.transfer.target.name",
+      "type": "string",
+      "stability": "development",
+      "brief": "The human-readable name of the agent targeted by the transfer.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.audio.cache_read.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of audio input tokens served from a provider-managed cache.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.audio.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of audio input tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.audio.output_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of audio output tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.usage.cache_creation.input_tokens",
@@ -3190,8 +3496,16 @@
       "type": "int",
       "stability": "development",
       "brief": "The number of input tokens served from a provider-managed cache.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.cache_write.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of input tokens written to a provider-managed cache.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.usage.completion_tokens",
@@ -3203,20 +3517,44 @@
       "kind": "attribute"
     },
     {
+      "name": "gen_ai.usage.image.cache_read.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of image input tokens served from a provider-managed cache.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.image.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of image input tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.image.output_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of image output tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
       "name": "gen_ai.usage.input_tokens",
       "type": "int",
       "stability": "development",
-      "brief": "The number of tokens used in the GenAI input (prompt).",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "The total number of input (prompt) tokens across all modalities.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.usage.output_tokens",
       "type": "int",
       "stability": "development",
-      "brief": "The number of tokens used in the GenAI response (completion).",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "The total number of output (completion) tokens across all modalities.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.usage.prompt_tokens",
@@ -3232,8 +3570,32 @@
       "type": "int",
       "stability": "development",
       "brief": "The number of output tokens used for reasoning (e.g. chain-of-thought, extended thinking).",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.text.cache_read.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of text input tokens served from a provider-managed cache.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.text.input_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of text input tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.usage.text.output_tokens",
+      "type": "int",
+      "stability": "development",
+      "brief": "The number of text output tokens.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.workflow.name",
@@ -4742,32 +5104,32 @@
       "type": "string",
       "stability": "development",
       "brief": "The name of the request or notification method.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "mcp.protocol.version",
       "type": "string",
       "stability": "development",
       "brief": "The [version](https://modelcontextprotocol.io/specification/versioning) of the Model Context Protocol used.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "mcp.resource.uri",
       "type": "string",
       "stability": "development",
-      "brief": "The value of the resource URI.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "brief": "The value of the resource uri.",
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "mcp.session.id",
       "type": "string",
       "stability": "development",
       "brief": "Identifies [MCP session](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#session-management).",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "message.compressed_size",
@@ -5804,32 +6166,32 @@
       "type": "string",
       "stability": "development",
       "brief": "The type of OpenAI API being used.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "openai.request.service_tier",
       "type": "string",
       "stability": "development",
       "brief": "The service tier requested. May be a specific tier, default, or auto.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "openai.response.service_tier",
       "type": "string",
       "stability": "development",
       "brief": "The service tier used for the response.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "openai.response.system_fingerprint",
       "type": "string",
       "stability": "development",
       "brief": "A fingerprint to track any eventual change in the Generative AI environment.",
-      "deprecated": "uncategorized",
-      "kind": "attribute"
+      "kind": "attribute",
+      "version": "genai-0.1.0"
     },
     {
       "name": "openshift.clusterquota.name",
@@ -8693,13 +9055,130 @@
       "kind": "metric"
     },
     {
+      "name": "gen_ai.client.embeddings.duration",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "GenAI client embeddings operation duration.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.embeddings.operation.input_tokens",
+      "instrument": "histogram",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of input tokens used per embeddings operation.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.duration",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "GenAI client inference operation duration.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.operation.input_tokens",
+      "instrument": "histogram",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of input (prompt) tokens used per inference operation.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.operation.output_tokens",
+      "instrument": "histogram",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of output (completion) tokens used per inference operation.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.time_per_output_chunk",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "Time per output chunk, recorded for each chunk received after the first one, measured as the time elapsed from the end of the previous chunk to the end of the current chunk.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.time_to_first_chunk",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "Time from the start of a logical inference operation to the first chunk in its streaming response.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.usage.cache_read.input_tokens",
+      "instrument": "counter",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of input tokens served from a provider-managed cache.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.usage.cache_write.input_tokens",
+      "instrument": "counter",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of input tokens written to a provider-managed cache.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.usage.input_tokens",
+      "instrument": "counter",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of input (prompt) tokens used, including cached tokens.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.usage.output_tokens",
+      "instrument": "counter",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of output (completion) tokens used, including reasoning tokens.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.inference.usage.reasoning.output_tokens",
+      "instrument": "counter",
+      "unit": "{token}",
+      "stability": "development",
+      "brief": "The number of output tokens used for reasoning (e.g. chain-of-thought, extended thinking).",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.client.invoke_agent.duration",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "GenAI client invoke agent operation duration.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
       "name": "gen_ai.client.operation.duration",
       "instrument": "histogram",
       "unit": "s",
       "stability": "development",
       "brief": "GenAI operation duration.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.client.operation.time_per_output_chunk",
@@ -8729,13 +9208,58 @@
       "kind": "metric"
     },
     {
+      "name": "gen_ai.execute_tool.duration",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "The duration of a single tool execution.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.invoke_agent.duration",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "The end-to-end duration of a single in-process agent, workflow, or framework entrypoint invocation, from the moment the invocation starts until it emits the last chunk of its final response or termina",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.invoke_agent.inference_calls",
+      "instrument": "histogram",
+      "unit": "{inference_call}",
+      "stability": "development",
+      "brief": "The number of inference (model) calls a GenAI agent, workflow, or framework entrypoint makes during a single invocation.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.invoke_agent.tool_calls",
+      "instrument": "histogram",
+      "unit": "{tool_call}",
+      "stability": "development",
+      "brief": "The number of tool calls a GenAI agent, workflow, or framework entrypoint makes during a single invocation.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
+      "name": "gen_ai.retrieval.duration",
+      "instrument": "histogram",
+      "unit": "s",
+      "stability": "development",
+      "brief": "The duration of a retrieval operation - an execution of a framework retrieval pipeline that returns documents relevant to a query.",
+      "kind": "metric",
+      "version": "genai-0.1.0"
+    },
+    {
       "name": "gen_ai.server.request.duration",
       "instrument": "histogram",
       "unit": "s",
       "stability": "development",
       "brief": "Generative AI server request duration such as time-to-last byte or last output token.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.server.time_per_output_token",
@@ -8743,8 +9267,8 @@
       "unit": "s",
       "stability": "development",
       "brief": "Time per output token generated after the first token for successful responses.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "gen_ai.server.time_to_first_token",
@@ -8752,8 +9276,8 @@
       "unit": "s",
       "stability": "development",
       "brief": "Time to generate first token for successful responses.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "go.config.gogc",
@@ -11073,8 +11597,8 @@
       "unit": "s",
       "stability": "development",
       "brief": "The duration of the MCP request or notification as observed on the sender from the time it was sent until the response or ack is received.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "mcp.client.session.duration",
@@ -11082,8 +11606,8 @@
       "unit": "s",
       "stability": "development",
       "brief": "The duration of the MCP session as observed on the MCP client.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "mcp.server.operation.duration",
@@ -11091,8 +11615,8 @@
       "unit": "s",
       "stability": "development",
       "brief": "MCP request or notification duration as observed on the receiver from the time it was received until the result or ack is sent.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "mcp.server.session.duration",
@@ -11100,8 +11624,8 @@
       "unit": "s",
       "stability": "development",
       "brief": "The duration of the MCP session as observed on the MCP server.",
-      "deprecated": "uncategorized",
-      "kind": "metric"
+      "kind": "metric",
+      "version": "genai-0.1.0"
     },
     {
       "name": "messaging.client.consumed.messages",
